@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* EcoPulse Brand & Domain Palette */
+  --color-eco-primary: #064e3b;
+  --color-eco-primary-hover: #043d2f;
+  --color-eco-accent: #10b981;
+  --color-eco-accent-soft: #ecfdf5;
+  --color-eco-bg: #f6f8f7;
+  --color-eco-surface: #ffffff;
+  --color-eco-text: #142d27;
+  --color-eco-muted: #526862;
+  --color-eco-border: #dce5e1;
+
+  /* Domain Metric Colors */
+  --color-domain-electricity: #d97706;
+  --color-domain-transport: #2563eb;
+  --color-domain-recycling: #059669;
+
+  /* Typography */
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --font-display: "Manrope", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  /* Restrained Elevation */
+  --shadow-card: 0 1px 2px rgba(20, 45, 39, 0.04), 0 1px 3px rgba(20, 45, 39, 0.03);
+  --shadow-card-hover: 0 4px 12px rgba(20, 45, 39, 0.06), 0 1px 3px rgba(20, 45, 39, 0.04);
+}
+
+:root {
+  color-scheme: light;
+  --bg-canvas: #f6f8f7;
+  --bg-surface: #ffffff;
+  --bg-surface-subtle: #eff3f1;
+  --border-subtle: #dce5e1;
+  --border-strong: #c2d1cb;
+  --text-primary: #142d27;
+  --text-secondary: #435c56;
+  --text-muted: #5f7670;
+  --brand-primary: #064e3b;
+  --brand-accent: #10b981;
+  --electricity: #d97706;
+  --transport: #2563eb;
+  --recycling: #059669;
+  --grid-line: #e4ebe8;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-canvas: #0b1613;
+  --bg-surface: #11211d;
+  --bg-surface-subtle: #162a25;
+  --border-subtle: #203832;
+  --border-strong: #2d4c44;
+  --text-primary: #e8f2ef;
+  --text-secondary: #b1c8c1;
+  --text-muted: #829f97;
+  --brand-primary: #10b981;
+  --brand-accent: #34d399;
+  --electricity: #f59e0b;
+  --transport: #60a5fa;
+  --recycling: #10b981;
+  --grid-line: #1f3630;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #10b981;
+    outline-offset: 2px;
+  }
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.surface-card-interactive:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom clean scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Styled range inputs for Phase 1 scenario preview controls */
+input[type='range'].eco-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+}
+
+input[type='range'].eco-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--brand-primary);
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+input[type='range'].eco-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--brand-primary);
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+input[type='range'].eco-slider:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
